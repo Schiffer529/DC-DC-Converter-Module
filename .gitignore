@@ -1,3 +1,10 @@
 # CMake build output
 /build/
 
+# Keil build output and per-user files
+/MDK-ARM/buckboost/
+/MDK-ARM/*.uvguix.*
+/MDK-ARM/*.uvoptx
+/MDK-ARM/*.lst
+/MDK-ARM/JLinkLog.txt
+/MDK-ARM/JLinkSettings.ini
