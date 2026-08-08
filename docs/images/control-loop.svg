@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-labelledby="title desc">
+  <title id="title">STM32F407 digital Buck-Boost converter control loop</title>
+  <desc id="desc">The converter output voltage is sampled at ADC1 channel 1, transferred by circular DMA, filtered and calibrated, compared with a 15 volt target by a PI controller, limited to 25 through 75 percent duty, and applied to 20 kilohertz complementary PWM outputs on PE9 and PE8.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071927"/>
+      <stop offset="0.52" stop-color="#0b2638"/>
+      <stop offset="1" stop-color="#06141f"/>
+    </linearGradient>
+    <linearGradient id="power" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffca65"/>
+      <stop offset="1" stop-color="#f08a32"/>
+    </linearGradient>
+    <linearGradient id="control" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#36d4d0"/>
+      <stop offset="1" stop-color="#168fa5"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#8ec3d1" stroke-width="1" stroke-opacity="0.065"/>
+      <circle cx="0" cy="0" r="1.8" fill="#b4dce5" fill-opacity="0.15"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020b11" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arrow-power" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1l10 5-10 5z" fill="#ffb03a"/>
+    </marker>
+    <marker id="arrow-feedback" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1l10 5-10 5z" fill="#25c6c8"/>
+    </marker>
+    <marker id="arrow-control" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1l10 5-10 5z" fill="#f05279"/>
+    </marker>
+    <style>
+      .ui { font-family: Inter, "Segoe UI", "Noto Sans SC", Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; }
+      .title { font-size: 38px; font-weight: 780; letter-spacing: -0.6px; fill: #f5fbff; }
+      .subtitle { font-size: 18px; fill: #a9c8d4; }
+      .eyebrow { font-size: 14px; font-weight: 750; letter-spacing: 1.8px; fill: #6fdedb; }
+      .panel-title { font-size: 22px; font-weight: 760; fill: #0b2638; }
+      .card-title { font-size: 18px; font-weight: 750; fill: #effaff; }
+      .card-sub { font-size: 14px; fill: #a9c8d4; }
+      .dark-text { fill: #0b2638; }
+      .small { font-size: 13px; fill: #7897a4; }
+      .metric { font-size: 15px; font-weight: 700; fill: #e9f7fa; }
+      .metric-sub { font-size: 12px; fill: #8fb2bf; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="920" rx="32" fill="url(#bg)"/>
+  <rect width="1500" height="920" rx="32" fill="url(#grid)"/>
+
+  <g class="ui">
+    <text x="72" y="62" class="eyebrow">STM32F407 · DIGITAL POWER · CLOSED LOOP</text>
+    <text x="72" y="108" class="title">DC-DC Buck-Boost 数字控制固件</text>
+    <text x="72" y="143" class="subtitle">ADC + DMA 连续采样，卡尔曼滤波，1 kHz PI 电压环，20 kHz 互补 PWM</text>
+
+    <g transform="translate(1030 48)">
+      <rect width="398" height="82" rx="20" fill="#0c2d3d" stroke="#247a8c"/>
+      <g transform="translate(23 18)">
+        <rect width="46" height="46" rx="11" fill="url(#control)"/>
+        <path d="M12 13h22v20H12zM18 8v5M28 8v5M18 33v5M28 33v5M7 18h5M7 28h5M34 18h5M34 28h5" fill="none" stroke="#072333" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <text x="85" y="37" class="card-title">STM32F407ZGT6</text>
+      <text x="85" y="61" class="card-sub">Cortex-M4F · 168 MHz · LQFP144</text>
+      <rect x="305" y="24" width="70" height="32" rx="16" fill="#173f50" stroke="#32c8c8"/>
+      <text x="324" y="45" class="metric">HAL</text>
+    </g>
+
+    <g transform="translate(72 178)">
+      <g transform="translate(0 0)">
+        <rect width="236" height="62" rx="16" fill="#0c2d3d" stroke="#234d60"/>
+        <text x="19" y="27" class="metric">20 kHz</text>
+        <text x="19" y="47" class="metric-sub">中心对齐互补 PWM</text>
+      </g>
+      <g transform="translate(250 0)">
+        <rect width="236" height="62" rx="16" fill="#0c2d3d" stroke="#234d60"/>
+        <text x="19" y="27" class="metric">1 kHz</text>
+        <text x="19" y="47" class="metric-sub">TIM7 电压控制周期</text>
+      </g>
+      <g transform="translate(500 0)">
+        <rect width="236" height="62" rx="16" fill="#0c2d3d" stroke="#234d60"/>
+        <text x="19" y="27" class="metric">25% — 75%</text>
+        <text x="19" y="47" class="metric-sub">软件占空比限幅</text>
+      </g>
+      <g transform="translate(750 0)">
+        <rect width="236" height="62" rx="16" fill="#0c2d3d" stroke="#234d60"/>
+        <text x="19" y="27" class="metric">≈ 500 ns</text>
+        <text x="19" y="47" class="metric-sub">TIM1 死区（DTG = 84）</text>
+      </g>
+      <g transform="translate(1000 0)">
+        <rect width="236" height="62" rx="16" fill="#0c2d3d" stroke="#234d60"/>
+        <text x="19" y="27" class="metric">15.0 V</text>
+        <text x="19" y="47" class="metric-sub">源码默认目标电压</text>
+      </g>
+    </g>
+
+    <g filter="url(#shadow)">
+      <g transform="translate(80 296)">
+        <rect width="180" height="112" rx="22" fill="#fff7e8"/>
+        <circle cx="44" cy="50" r="23" fill="#ffb03a"/>
+        <path d="M32 50h24M44 38v24" stroke="#0b2638" stroke-width="4" stroke-linecap="round"/>
+        <text x="81" y="45" class="panel-title">VIN</text>
+        <text x="81" y="71" class="small">直流输入</text>
+        <text x="21" y="95" class="small">输入保护/滤波由硬件决定</text>
+      </g>
+
+      <g transform="translate(350 280)">
+        <rect width="370" height="144" rx="25" fill="url(#power)"/>
+        <text x="25" y="38" class="eyebrow dark-text">POWER STAGE</text>
+        <text x="25" y="74" class="panel-title">Buck-Boost 功率级</text>
+        <g transform="translate(239 37)" fill="none" stroke="#0b2638" stroke-width="4" stroke-linejoin="round">
+          <path d="M0 36h24l10-18 20 36 20-36 20 36 10-18h25"/>
+          <path d="M65 4v18M56 4h18"/>
+        </g>
+        <text x="25" y="104" class="small dark-text">外部 MOSFET、驱动器、电感与电容</text>
+        <text x="25" y="125" class="small dark-text">本仓库未包含原理图与器件额定参数</text>
+      </g>
+
+      <g transform="translate(810 296)">
+        <rect width="210" height="112" rx="22" fill="#e6fbf8"/>
+        <circle cx="47" cy="50" r="23" fill="#25c6c8"/>
+        <path d="M35 50h24" stroke="#0b2638" stroke-width="4"/>
+        <text x="84" y="45" class="panel-title">VOUT</text>
+        <text x="84" y="71" class="small">受控输出</text>
+        <text x="23" y="95" class="small">经分压/调理送入 PA1</text>
+      </g>
+
+      <g transform="translate(1110 296)">
+        <rect width="210" height="112" rx="22" fill="#fce9ef"/>
+        <circle cx="47" cy="50" r="23" fill="#f05279"/>
+        <path d="M32 50h30M37 39l20 22M57 39L37 61" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="84" y="45" class="panel-title">LOAD</text>
+        <text x="84" y="71" class="small">外部负载</text>
+        <text x="23" y="95" class="small">上电前先使用限流电源</text>
+      </g>
+    </g>
+
+    <path d="M260 352h90" fill="none" stroke="#ffb03a" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-power)"/>
+    <path d="M720 352h90" fill="none" stroke="#ffb03a" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-power)"/>
+    <path d="M1020 352h90" fill="none" stroke="#ffb03a" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-power)"/>
+
+    <g transform="translate(132 500)" filter="url(#shadow)">
+      <rect width="1236" height="290" rx="30" fill="#eef7f8"/>
+      <rect width="1236" height="58" rx="30" fill="#25c6c8"/>
+      <path d="M0 30h1236v28H0z" fill="#25c6c8"/>
+      <text x="27" y="38" class="panel-title">STM32F407 实时电压控制链</text>
+
+      <g transform="translate(24 87)">
+        <rect width="250" height="155" rx="20" fill="#0b2638"/>
+        <rect x="17" y="16" width="69" height="28" rx="14" fill="#25c6c8"/>
+        <text x="31" y="36" class="metric dark-text">SENSE</text>
+        <text x="17" y="76" class="card-title">ADC1_IN1 · PA1</text>
+        <text x="17" y="102" class="card-sub">12-bit · 84 cycles</text>
+        <text x="17" y="125" class="card-sub">DMA2 Stream0 · Circular</text>
+        <text x="17" y="146" class="card-sub">连续转换完成回调</text>
+      </g>
+
+      <g transform="translate(322 87)">
+        <rect width="250" height="155" rx="20" fill="#0b2638"/>
+        <rect x="17" y="16" width="72" height="28" rx="14" fill="#57d9aa"/>
+        <text x="29" y="36" class="metric dark-text">FILTER</text>
+        <text x="17" y="76" class="card-title">一维卡尔曼滤波</text>
+        <text x="17" y="102" class="card-sub mono">Q = 0.001 · R = 0.1</text>
+        <text x="17" y="127" class="card-sub mono">V = (ADC − 2106.97)</text>
+        <text x="40" y="147" class="card-sub mono">/ 21.97</text>
+      </g>
+
+      <g transform="translate(620 87)">
+        <rect width="250" height="155" rx="20" fill="#0b2638"/>
+        <rect x="17" y="16" width="54" height="28" rx="14" fill="#f05279"/>
+        <text x="31" y="36" class="metric">PI</text>
+        <text x="17" y="76" class="card-title">电压 PI 控制器</text>
+        <text x="17" y="102" class="card-sub mono">Kp = 0.3 · Ki = 5.0</text>
+        <text x="17" y="125" class="card-sub mono">Ts = 0.001 s</text>
+        <text x="17" y="146" class="card-sub">条件积分抗饱和</text>
+      </g>
+
+      <g transform="translate(918 87)">
+        <rect width="294" height="155" rx="20" fill="#0b2638"/>
+        <rect x="17" y="16" width="76" height="28" rx="14" fill="#ffb03a"/>
+        <text x="29" y="36" class="metric dark-text">DRIVE</text>
+        <text x="17" y="76" class="card-title">TIM1 互补 PWM</text>
+        <text x="17" y="102" class="card-sub mono">PE9 = CH1 · PE8 = CH1N</text>
+        <text x="17" y="125" class="card-sub mono">CCR1 = duty × 4200</text>
+        <text x="17" y="146" class="card-sub">送往外部栅极驱动器</text>
+      </g>
+    </g>
+
+    <path d="M915 408v58c0 21-17 38-38 38H106c-22 0-40 18-40 40v121h90" fill="none" stroke="#25c6c8" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-feedback)"/>
+    <text x="650" y="482" class="eyebrow">VOLTAGE FEEDBACK</text>
+
+    <path d="M406 665h48" fill="none" stroke="#f05279" stroke-width="5" marker-end="url(#arrow-control)"/>
+    <path d="M704 665h48" fill="none" stroke="#f05279" stroke-width="5" marker-end="url(#arrow-control)"/>
+    <path d="M1002 665h48" fill="none" stroke="#f05279" stroke-width="5" marker-end="url(#arrow-control)"/>
+
+    <path d="M1198 587v-79c0-29-24-53-53-53H535c-32 0-58-26-58-58v-1" fill="none" stroke="#f05279" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-control)"/>
+    <text x="963" y="475" class="eyebrow" fill="#f9a5ba">GATE COMMANDS</text>
+
+    <g transform="translate(72 832)">
+      <rect width="1356" height="52" rx="16" fill="#0c2d3d" stroke="#234d60"/>
+      <circle cx="27" cy="26" r="7" fill="#ffb03a"/>
+      <text x="46" y="31" class="card-sub">功率流</text>
+      <circle cx="160" cy="26" r="7" fill="#25c6c8"/>
+      <text x="179" y="31" class="card-sub">电压反馈</text>
+      <circle cx="314" cy="26" r="7" fill="#f05279"/>
+      <text x="333" y="31" class="card-sub">控制与驱动</text>
+      <text x="526" y="31" class="small">示意图表达固件信号链，不是功率电路原理图；器件、电压、电流与效率额定值需由实际硬件确定。</text>
+    </g>
+  </g>
+</svg>
